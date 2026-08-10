@@ -25,7 +25,12 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-
+        
+      - name: Download Chocolate Doom source
+        run: |
+          git clone --depth 1 https://github.com/chocolate-doom/chocolate-doom.git external/chocolate-doom
+          ls external/chocolate-doom
+          
       - name: Build APK
         run: |
           gradle assembleDebug
