@@ -1,4 +1,4 @@
-name: Android Build Test
+name: Build Chocolate Doom Android
 
 on:
   workflow_dispatch:
@@ -12,7 +12,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Test
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build APK
         run: |
-          echo "Chocolate Doom Android build started"
-          echo "Device target: arm64-v8a"
+          chmod +x gradlew || true
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChocolateDoom-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
