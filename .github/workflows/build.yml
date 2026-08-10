@@ -25,19 +25,18 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-        
-      - name: Download Chocolate Doom source
-        run: |
-          git clone --depth 1 https://github.com/chocolate-doom/chocolate-doom.git external/chocolate-doom
-          ls external/chocolate-doom
 
-                - name: Download SDL2
+      - name: Download SDL2
         run: |
           mkdir -p external
           git clone --depth 1 https://github.com/libsdl-org/SDL.git external/SDL
           git clone --depth 1 https://github.com/libsdl-org/SDL_mixer.git external/SDL_mixer
           git clone --depth 1 https://github.com/libsdl-org/SDL_net.git external/SDL_net
-          
+
+      - name: Download Chocolate Doom
+        run: |
+          git clone --depth 1 https://github.com/chocolate-doom/chocolate-doom.git external/chocolate-doom
+
       - name: Build APK
         run: |
           gradle assembleDebug
